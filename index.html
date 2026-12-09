@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,62 +13,74 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
     }
+
     .folder-card {
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .folder-card:hover {
       transform: translateY(-3px);
     }
+
     .image-card:hover .image-overlay {
       opacity: 1;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white antialiased">
+
+<body
+  class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white antialiased">
 
   <!-- ==================== HEADER (RESPONSIF HP & PC) ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
-      
+
       <!-- Brand & Title -->
       <div class="flex items-center gap-2 sm:gap-3 cursor-pointer select-none min-w-0" onclick="navigateToRoot()">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-tr from-sky-400 to-blue-500 flex items-center justify-center shadow-md shadow-sky-500/25 flex-shrink-0">
+        <div
+          class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-tr from-sky-400 to-blue-500 flex items-center justify-center shadow-md shadow-sky-500/25 flex-shrink-0">
           <i data-lucide="folder-git-2" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 truncate">
-          <h1 id="siteTitle" class="text-sm sm:text-base md:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">IPT KATALOG</h1>
-          <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" title="Live Sync"></span>
+          <h1 id="siteTitle"
+            class="text-sm sm:text-base md:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">IPT
+            KATALOG</h1>
+          <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"
+            title="Live Sync"></span>
         </div>
       </div>
 
       <!-- Action Buttons (Biru Muda / Sky Blue) -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        
+
         <!-- Language Switcher Toggle -->
-        <button onclick="toggleLanguage()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition" title="Ganti Bahasa / 切换语言">
+        <button onclick="toggleLanguage()"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition"
+          title="Ganti Bahasa / 切换语言">
           <i data-lucide="languages" class="w-3.5 h-3.5 text-sky-500"></i>
           <span id="langLabel">中文</span>
         </button>
 
         <!-- Open in Drive Button -->
-        <a id="openDriveBtn" href="#" target="_blank" rel="noopener noreferrer" 
-           class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+        <a id="openDriveBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
           <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
           <span id="t-openDrive">Buka di Drive</span>
         </a>
 
         <!-- Refresh Button -->
         <button onclick="refreshCurrentFolder()" title="Muat Ulang / 刷新"
-                class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-slate-600 hover:text-sky-600 bg-slate-100 hover:bg-sky-50 border border-slate-200 transition">
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-slate-600 hover:text-sky-600 bg-slate-100 hover:bg-sky-50 border border-slate-200 transition">
           <i data-lucide="refresh-cw" class="w-4 h-4" id="refreshIcon"></i>
         </button>
 
         <!-- Settings Button (Biru Muda Primer) -->
         <button onclick="openSettingsModal()" title="Pengaturan / 设置"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition">
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition">
           <i data-lucide="settings" class="w-4 h-4"></i>
           <span class="hidden sm:inline" id="t-config">Pengaturan</span>
         </button>
@@ -81,9 +94,10 @@
 
     <!-- Top Toolbar: Breadcrumbs, Search & View Switcher (List / Grid) -->
     <div class="flex flex-col gap-3 pb-4 border-b border-slate-200">
-      
+
       <!-- Breadcrumb Bar (Folder Hierarki) -->
-      <nav class="flex items-center gap-1 text-xs sm:text-sm overflow-x-auto py-1 scrollbar-none flex-nowrap" id="breadcrumbNav">
+      <nav class="flex items-center gap-1 text-xs sm:text-sm overflow-x-auto py-1 scrollbar-none flex-nowrap"
+        id="breadcrumbNav">
         <!-- Injected via JavaScript -->
       </nav>
 
@@ -93,17 +107,22 @@
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
           <input type="text" id="searchInput" placeholder="Cari foto di folder ini..."
-                 oninput="handleSearch(this.value)"
-                 class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition shadow-sm placeholder:text-slate-400">
+            oninput="handleSearch(this.value)"
+            class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition shadow-sm placeholder:text-slate-400">
         </div>
 
         <!-- Layout Mode Toggle (Grid vs List) -->
-        <div class="flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-sm flex-shrink-0" title="Ubah Tampilan / 切换视图">
-          <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition" title="Tampilan Kotak (Grid)">
+        <div class="flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-sm flex-shrink-0"
+          title="Ubah Tampilan / 切换视图">
+          <button id="viewGridBtn" onclick="setViewMode('grid')"
+            class="p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition"
+            title="Tampilan Kotak (Grid)">
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline" id="t-viewGrid">Grid</span>
           </button>
-          <button id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition" title="Tampilan Daftar (List)">
+          <button id="viewListBtn" onclick="setViewMode('list')"
+            class="p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition"
+            title="Tampilan Daftar (List)">
             <i data-lucide="list" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline" id="t-viewList">List</span>
           </button>
@@ -120,7 +139,8 @@
         <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
         <div class="flex-1 text-xs">
           <h4 class="font-bold text-rose-900 text-sm mb-1" id="errorTitle">Koneksi Bermasalah / 连接异常</h4>
-          <p id="errorMessage" class="text-rose-700 font-mono bg-white p-2.5 rounded-xl border border-rose-200 my-2 break-all"></p>
+          <p id="errorMessage"
+            class="text-rose-700 font-mono bg-white p-2.5 rounded-xl border border-rose-200 my-2 break-all"></p>
           <div id="errorSuggestion" class="text-slate-600 space-y-1 mt-2"></div>
         </div>
       </div>
@@ -128,14 +148,16 @@
 
     <!-- Unconfigured Setup Prompt -->
     <div id="setupNotice" class="hidden mt-8 p-8 rounded-2xl bg-white border border-slate-200 text-center shadow-sm">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3.5 shadow-md shadow-sky-500/10">
+      <div
+        class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3.5 shadow-md shadow-sky-500/10">
         <i data-lucide="key" class="w-7 h-7"></i>
       </div>
       <h3 class="text-base sm:text-lg font-bold text-slate-900" id="t-setupTitle">Hubungkan ke Google Drive Anda</h3>
       <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1 mb-5" id="t-setupDesc">
         Masukkan ID Folder Google Drive dan Google API Key untuk mulai menampilkan folder & foto secara otomatis.
       </p>
-      <button onclick="openSettingsModal()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-xs sm:text-sm font-semibold text-white transition shadow-md shadow-sky-500/25 inline-flex items-center gap-2">
+      <button onclick="openSettingsModal()"
+        class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-xs sm:text-sm font-semibold text-white transition shadow-md shadow-sky-500/25 inline-flex items-center gap-2">
         <i data-lucide="settings" class="w-4 h-4"></i>
         <span id="t-setupBtn">Buka Pengaturan Sekarang</span>
       </button>
@@ -147,7 +169,8 @@
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
           <i data-lucide="folder" class="w-4 h-4 text-sky-500"></i>
           <span id="t-foldersTitle">Folder / Album</span>
-          <span id="folderCountBadge" class="px-2 py-0.5 rounded-full bg-sky-100 text-[11px] font-semibold text-sky-700">0</span>
+          <span id="folderCountBadge"
+            class="px-2 py-0.5 rounded-full bg-sky-100 text-[11px] font-semibold text-sky-700">0</span>
         </h2>
       </div>
 
@@ -163,18 +186,25 @@
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
           <i data-lucide="image" class="w-4 h-4 text-sky-500"></i>
           <span id="t-photosTitle">Foto</span>
-          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-[11px] font-semibold text-slate-700">(<span id="photoCount">0</span>)</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-200 text-[11px] font-semibold text-slate-700">(<span
+              id="photoCount">0</span>)</span>
         </h2>
         <span id="syncStatus" class="text-xs text-slate-400 font-medium">Memuat...</span>
       </div>
 
       <!-- Loading Skeleton (Putih/Abu) -->
-      <div id="loadingSkeleton" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
-        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm"></div>
-        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm"></div>
-        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm"></div>
-        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm"></div>
-        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm"></div>
+      <div id="loadingSkeleton"
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm">
+        </div>
+        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm">
+        </div>
+        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm">
+        </div>
+        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm">
+        </div>
+        <div class="aspect-square rounded-xl sm:rounded-2xl bg-white border border-slate-200 animate-pulse shadow-sm">
+        </div>
       </div>
 
       <!-- Photo Grid / List Container -->
@@ -183,8 +213,10 @@
       </div>
 
       <!-- Empty State -->
-      <div id="emptyState" class="hidden py-16 text-center border-2 border-dashed border-slate-200 rounded-2xl mt-4 bg-white">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-500 mb-3">
+      <div id="emptyState"
+        class="hidden py-16 text-center border-2 border-dashed border-slate-200 rounded-2xl mt-4 bg-white">
+        <div
+          class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-500 mb-3">
           <i data-lucide="folder-open" class="w-7 h-7"></i>
         </div>
         <p class="text-sm font-bold text-slate-700" id="t-emptyTitle">Belum ada foto atau subfolder di sini</p>
@@ -202,22 +234,32 @@
   </footer>
 
   <!-- ==================== LIGHTBOX MODAL ==================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col justify-between p-3 sm:p-6 transition-all select-none">
-    
+  <div id="lightboxModal"
+    class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col justify-between p-3 sm:p-6 transition-all select-none">
+
     <!-- Lightbox Top Bar -->
     <div class="flex items-center justify-between text-white gap-2">
       <div class="flex items-center gap-2 sm:gap-3 truncate pr-2 min-w-0">
-        <span id="lbCounter" class="text-[11px] sm:text-xs text-sky-300 font-mono bg-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-white/10 flex-shrink-0">1 / 1</span>
-        <h4 id="lbFileName" class="text-xs sm:text-sm font-medium truncate max-w-[140px] xs:max-w-xs sm:max-w-md">Nama File</h4>
+        <span id="lbCounter"
+          class="text-[11px] sm:text-xs text-sky-300 font-mono bg-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-white/10 flex-shrink-0">1
+          / 1</span>
+        <h4 id="lbFileName" class="text-xs sm:text-sm font-medium truncate max-w-[140px] xs:max-w-xs sm:max-w-md">Nama
+          File</h4>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <a id="lbDownloadBtn" href="#" target="_blank" download class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition" title="Download">
+        <a id="lbDownloadBtn" href="#" target="_blank" download
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
+          title="Download">
           <i data-lucide="download" class="w-4 h-4"></i>
         </a>
-        <a id="lbOpenInDrive" href="#" target="_blank" class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition" title="Buka di Drive">
+        <a id="lbOpenInDrive" href="#" target="_blank"
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
+          title="Buka di Drive">
           <i data-lucide="external-link" class="w-4 h-4"></i>
         </a>
-        <button onclick="closeLightbox()" class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-rose-600 text-white transition" title="Tutup / 关闭">
+        <button onclick="closeLightbox()"
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-rose-600 text-white transition"
+          title="Tutup / 关闭">
           <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
       </div>
@@ -226,16 +268,18 @@
     <!-- Lightbox Image Stage -->
     <div class="relative flex-1 flex items-center justify-center my-2 sm:my-3 overflow-hidden" id="lbStage">
       <!-- Prev Button (Biru Muda Hover) -->
-      <button onclick="prevPhoto()" class="absolute left-1 sm:left-4 z-10 p-2 sm:p-3 rounded-full bg-black/60 hover:bg-sky-500 border border-white/20 text-white transition shadow-xl">
+      <button onclick="prevPhoto()"
+        class="absolute left-1 sm:left-4 z-10 p-2 sm:p-3 rounded-full bg-black/60 hover:bg-sky-500 border border-white/20 text-white transition shadow-xl">
         <i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
       </button>
 
       <!-- Main Image -->
       <img id="lbImage" src="" alt="Preview" referrerpolicy="no-referrer"
-           class="max-h-[75vh] max-w-full object-contain rounded-lg sm:rounded-xl shadow-2xl transition duration-300">
+        class="max-h-[75vh] max-w-full object-contain rounded-lg sm:rounded-xl shadow-2xl transition duration-300">
 
       <!-- Next Button (Biru Muda Hover) -->
-      <button onclick="nextPhoto()" class="absolute right-1 sm:right-4 z-10 p-2 sm:p-3 rounded-full bg-black/60 hover:bg-sky-500 border border-white/20 text-white transition shadow-xl">
+      <button onclick="nextPhoto()"
+        class="absolute right-1 sm:right-4 z-10 p-2 sm:p-3 rounded-full bg-black/60 hover:bg-sky-500 border border-white/20 text-white transition shadow-xl">
         <i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
       </button>
     </div>
@@ -247,7 +291,8 @@
   </div>
 
   <!-- ==================== SETTINGS MODAL (MODERN PUTIH) ==================== -->
-  <div id="settingsModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="settingsModal"
+    class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-4 border-b border-slate-100">
         <div class="flex items-center gap-2.5">
@@ -266,7 +311,7 @@
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1" id="t-lblSiteTitle">Judul Website</label>
           <input type="text" id="inputSiteTitle" placeholder="Misal: IPT KATALOG"
-                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition">
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition">
         </div>
 
         <!-- Root Folder ID -->
@@ -276,9 +321,10 @@
             <span class="text-rose-500">*</span>
           </label>
           <input type="text" id="inputFolderId" required placeholder="Paste link folder atau kode ID folder"
-                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition font-mono">
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition font-mono">
           <p class="text-[11px] text-slate-500 mt-1" id="t-lblFolderDesc">
-            Bisa langsung paste link Google Drive lengkap. Pastikan folder disetel ke <strong>"Siapa saja yang memiliki link"</strong> (Viewer).
+            Bisa langsung paste link Google Drive lengkap. Pastikan folder disetel ke <strong>"Siapa saja yang memiliki
+              link"</strong> (Viewer).
           </p>
         </div>
 
@@ -289,18 +335,23 @@
             <span class="text-rose-500">*</span>
           </label>
           <input type="text" id="inputApiKey" required placeholder="AIzaSyD..."
-                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition font-mono">
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition font-mono">
           <p class="text-[11px] text-slate-500 mt-1" id="t-lblApiDesc">
-            Di Google Cloud Console, pastikan <em>Set application restrictions</em> disetel ke <strong>None (Tidak ada)</strong>.
+            Di Google Cloud Console, pastikan <em>Set application restrictions</em> disetel ke <strong>None (Tidak
+              ada)</strong>.
           </p>
         </div>
 
         <!-- Buttons -->
         <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
-          <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition" id="t-btnCancel">
+          <button type="button" onclick="closeSettingsModal()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+            id="t-btnCancel">
             Batal
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition" id="t-btnSave">
+          <button type="submit"
+            class="px-5 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition"
+            id="t-btnSave">
             Simpan & Sinkronkan
           </button>
         </div>
@@ -315,7 +366,7 @@
     // ========================================================
     const DEFAULT_CONFIG = {
       siteTitle: "IPT KATALOG",
-      folderId: "1vX253oGEDwpvW6TqYoJ4nvpRBOSalzze",
+      folderId: "1Te8L0Aht1itPzNGDeBWoNPrgAhyrZS8l",
       apiKey: "AIzaSyCRa-GYkTw6QLpNs6UZdtgTkBSbpGaz1Ao"
     };
 
@@ -557,10 +608,10 @@
         renderFolders(subfolders);
 
         allPhotos = photos.map(file => {
-          let thumb = file.thumbnailLink 
+          let thumb = file.thumbnailLink
             ? file.thumbnailLink.replace(/=s\d+.*$/, '=s800')
             : `https://drive.google.com/thumbnail?id=${file.id}&sz=w800`;
-          
+
           let full = file.thumbnailLink
             ? file.thumbnailLink.replace(/=s\d+.*$/, '=s2400')
             : `https://drive.google.com/thumbnail?id=${file.id}&sz=w2400`;
@@ -586,7 +637,7 @@
         const errBanner = document.getElementById("errorBanner");
         const errMsg = document.getElementById("errorMessage");
         const errSugg = document.getElementById("errorSuggestion");
-        
+
         errBanner.classList.remove("hidden");
         errMsg.innerText = err.message || "Unknown Error";
 
@@ -794,9 +845,8 @@
       folderHistory.forEach((item, index) => {
         const isLast = index === folderHistory.length - 1;
         const btn = document.createElement("button");
-        btn.className = `flex items-center gap-1.5 font-medium transition py-1 px-2.5 rounded-xl ${
-          isLast ? "text-sky-700 bg-sky-100/80 pointer-events-none font-bold" : "text-slate-600 hover:text-sky-600 hover:bg-slate-100"
-        }`;
+        btn.className = `flex items-center gap-1.5 font-medium transition py-1 px-2.5 rounded-xl ${isLast ? "text-sky-700 bg-sky-100/80 pointer-events-none font-bold" : "text-slate-600 hover:text-sky-600 hover:bg-slate-100"
+          }`;
         btn.onclick = () => navigateToHistoryIndex(index);
         btn.innerHTML = `
           ${index === 0 ? '<i data-lucide="home" class="w-3.5 h-3.5"></i>' : '<i data-lucide="folder" class="w-3.5 h-3.5 text-sky-500"></i>'}
@@ -928,4 +978,5 @@
     }
   </script>
 </body>
+
 </html>
