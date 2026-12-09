@@ -180,6 +180,23 @@
       </div>
     </div>
 
+    <!-- ==================== PDF DOCUMENTS SECTION ==================== -->
+    <div id="pdfSection" class="mt-6 sm:mt-8 hidden">
+      <div class="flex items-center justify-between mb-3 sm:mb-4">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-rose-500"></i>
+          <span id="t-pdfsTitle">Dokumen PDF</span>
+          <span id="pdfCountBadge"
+            class="px-2 py-0.5 rounded-full bg-rose-100 text-[11px] font-semibold text-rose-700">0</span>
+        </h2>
+      </div>
+
+      <!-- PDFs Grid / List Container -->
+      <div id="pdfGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
     <!-- ==================== PHOTOS SECTION ==================== -->
     <div class="mt-6 sm:mt-8">
       <div class="flex items-center justify-between mb-3 sm:mb-4">
@@ -290,6 +307,66 @@
     </div>
   </div>
 
+  <!-- ==================== PDF VIEWER MODAL ==================== -->
+  <div id="pdfModal"
+    class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md hidden flex flex-col justify-between p-3 sm:p-5 transition-all select-none">
+
+    <!-- PDF Modal Top Bar -->
+    <div class="flex items-center justify-between text-white gap-2 pb-2.5">
+      <div class="flex items-center gap-2 sm:gap-3 truncate pr-2 min-w-0">
+        <span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] sm:text-xs font-bold flex-shrink-0">PDF</span>
+        <span id="pdfModalCounter"
+          class="text-[11px] sm:text-xs text-sky-300 font-mono bg-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-white/10 flex-shrink-0">1 / 1</span>
+        <h4 id="pdfModalFileName" class="text-xs sm:text-sm font-medium truncate">Nama File PDF</h4>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <button onclick="prevPdf()" id="pdfPrevBtn"
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
+          title="PDF Sebelumnya">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button onclick="nextPdf()" id="pdfNextBtn"
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
+          title="PDF Berikutnya">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <a id="pdfDownloadBtn" href="#" target="_blank" download
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
+          title="Download PDF">
+          <i data-lucide="download" class="w-4 h-4"></i>
+        </a>
+        <a id="pdfOpenInDrive" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white text-xs font-medium transition"
+          title="Buka di Drive">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" id="t-pdfOpenDrive">Buka di Drive</span>
+        </a>
+        <button onclick="closePdfModal()"
+          class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-rose-600 text-white transition"
+          title="Tutup / 关闭">
+          <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- PDF Iframe Stage -->
+    <div class="relative flex-1 w-full bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-2xl">
+      <div id="pdfFrameLoading" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-xs gap-2 pointer-events-none">
+        <i data-lucide="loader-2" class="w-6 h-6 animate-spin text-sky-400"></i>
+        <span id="t-pdfLoading">Memuat preview PDF...</span>
+      </div>
+      <iframe id="pdfViewerFrame" src="" title="PDF Preview"
+        class="relative z-10 w-full h-full border-0 bg-transparent"
+        allow="autoplay"
+        onload="document.getElementById('pdfFrameLoading').classList.add('hidden')"></iframe>
+    </div>
+
+    <!-- PDF Modal Footer Tip -->
+    <div class="text-center text-[11px] sm:text-xs text-slate-400 pt-2" id="t-pdfNavTip">
+      Jika preview tidak muncul, klik Buka di Drive di kanan atas &bull; Tekan Esc untuk keluar
+    </div>
+  </div>
+
   <!-- ==================== SETTINGS MODAL (MODERN PUTIH) ==================== -->
   <div id="settingsModal"
     class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
@@ -378,17 +455,20 @@
         syncLive: "Sync Google Drive Real-time",
         openDrive: "Buka di Drive",
         config: "Pengaturan",
-        searchPlaceholder: "Cari foto di folder ini...",
+        searchPlaceholder: "Cari foto atau PDF di folder ini...",
         setupTitle: "Hubungkan ke Google Drive Anda",
         setupDesc: "Masukkan ID Folder Google Drive dan Google API Key untuk mulai menampilkan folder & foto secara otomatis.",
         setupBtn: "Buka Pengaturan Sekarang",
         foldersTitle: "Folder / Album",
+        pdfsTitle: "Dokumen PDF",
         photosTitle: "Foto",
         allAlbums: "Semua Album",
-        emptyTitle: "Belum ada foto atau subfolder di sini",
-        emptyDesc: "Silakan upload foto atau buat folder baru di Google Drive Anda.",
+        emptyTitle: "Belum ada foto, PDF, atau subfolder di sini",
+        emptyDesc: "Silakan upload foto/PDF atau buat folder baru di Google Drive Anda.",
         footerText: "Dibuat oleh Benny Dwiyanto",
         navTip: "Gunakan panah kiri/kanan (← →) atau swipe untuk navigasi &bull; Tekan Esc untuk keluar",
+        pdfNavTip: "Jika preview tidak muncul, klik Buka di Drive di kanan atas &bull; Tekan Esc untuk keluar",
+        pdfLoading: "Memuat preview PDF...",
         modalTitle: "Konfigurasi Google Drive",
         lblSiteTitle: "Judul Website",
         lblFolderId: "Google Drive Folder ID (atau Link Folder)",
@@ -407,8 +487,10 @@
         viewGrid: "Grid",
         viewList: "Daftar",
         viewPhoto: "Lihat",
+        viewPdf: "Buka PDF",
         openFolder: "Buka Folder",
-        photoItem: "Item Foto"
+        photoItem: "Item Foto",
+        pdfItem: "Dokumen PDF"
       },
       zh: {
         langName: "ID",
@@ -416,17 +498,20 @@
         syncLive: "谷歌云端硬盘实时同步",
         openDrive: "在云端打开",
         config: "设置",
-        searchPlaceholder: "搜索相册中的照片...",
+        searchPlaceholder: "搜索相册中的照片或 PDF...",
         setupTitle: "连接至您的谷歌云端硬盘",
         setupDesc: "输入谷歌云端硬盘文件夹ID和API密钥，即刻自动展示您的文件夹与照片相册。",
         setupBtn: "立即打开设置",
         foldersTitle: "相册文件夹",
+        pdfsTitle: "PDF 文档",
         photosTitle: "照片",
         allAlbums: "全部相册",
-        emptyTitle: "当前相册暂无照片或子文件夹",
-        emptyDesc: "请直接在您的谷歌云端硬盘中上传照片或创建新文件夹。",
+        emptyTitle: "当前文件夹暂无照片、PDF 或子文件夹",
+        emptyDesc: "请直接在您的谷歌云端硬盘中上传文件或创建新文件夹。",
         footerText: "由 Benny Dwiyanto 制作",
         navTip: "使用左右箭头键 (← →) 切换照片 &bull; 按 Esc 退出全屏",
+        pdfNavTip: "若无法预览，请点击右上角“在云端打开” &bull; 按 Esc 退出",
+        pdfLoading: "正在加载 PDF 预览...",
         modalTitle: "谷歌云端硬盘设置",
         lblSiteTitle: "网站标题",
         lblFolderId: "文件夹ID（或直接粘贴完整链接）",
@@ -445,8 +530,10 @@
         viewGrid: "网格",
         viewList: "列表",
         viewPhoto: "查看",
+        viewPdf: "查看 PDF",
         openFolder: "打开相册",
-        photoItem: "照片"
+        photoItem: "照片",
+        pdfItem: "PDF 文档"
       }
     };
 
@@ -458,6 +545,22 @@
     let folderHistory = [];
     let currentSubfolders = [];
     let allPhotos = [];
+    let filteredPhotos = [];
+    let currentPhotoIndex = 0;
+    let allPdfs = [];
+    let filteredPdfs = [];
+    let currentPdfIndex = 0;
+
+    // Escape HTML agar nama file dengan karakter khusus aman
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     // Inisialisasi Aplikasi
     document.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
@@ -475,6 +578,7 @@
       localStorage.setItem("gdrive_gallery_view", mode);
       updateViewModeUI();
       renderFolders(currentSubfolders);
+      renderPdfs(filteredPdfs);
       renderPhotos(filteredPhotos);
     }
 
@@ -499,6 +603,7 @@
       applyLanguage(currentLang);
       updateBreadcrumbs();
       renderFolders(currentSubfolders);
+      renderPdfs(filteredPdfs);
       renderPhotos(filteredPhotos);
     }
 
@@ -513,11 +618,15 @@
       document.getElementById("t-setupDesc").innerText = t.setupDesc;
       document.getElementById("t-setupBtn").innerText = t.setupBtn;
       document.getElementById("t-foldersTitle").innerText = t.foldersTitle;
+      document.getElementById("t-pdfsTitle").innerText = t.pdfsTitle;
       document.getElementById("t-photosTitle").innerText = t.photosTitle;
       document.getElementById("t-emptyTitle").innerText = t.emptyTitle;
       document.getElementById("t-emptyDesc").innerText = t.emptyDesc;
       document.getElementById("t-footerText").innerHTML = t.footerText;
       document.getElementById("t-navTip").innerHTML = t.navTip;
+      document.getElementById("t-pdfNavTip").innerHTML = t.pdfNavTip;
+      document.getElementById("t-pdfOpenDrive").innerText = t.openDrive;
+      document.getElementById("t-pdfLoading").innerText = t.pdfLoading;
       document.getElementById("t-modalTitle").innerText = t.modalTitle;
       document.getElementById("t-lblSiteTitle").innerText = t.lblSiteTitle;
       document.getElementById("t-lblFolderId").innerText = t.lblFolderId;
@@ -584,7 +693,7 @@
       fetchFolderContents(currentFolder.id);
     }
 
-    // Ambil isi folder (Subfolder + Foto)
+    // Ambil isi folder (Subfolder + PDF + Foto)
     async function fetchFolderContents(folderId) {
       updateBreadcrumbs();
       showLoading(true);
@@ -596,16 +705,28 @@
       document.getElementById("openDriveBtn").href = driveUrl;
 
       try {
-        const subfolders = await queryDrive(
-          `'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`
-        );
-
-        const photos = await queryDrive(
-          `'${folderId}' in parents and mimeType contains 'image/' and trashed = false`
-        );
+        const [subfolders, photos, pdfs] = await Promise.all([
+          queryDrive(`'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`),
+          queryDrive(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`),
+          queryDrive(`'${folderId}' in parents and mimeType = 'application/pdf' and trashed = false`)
+        ]);
 
         currentSubfolders = subfolders;
         renderFolders(subfolders);
+
+        allPdfs = pdfs.map(file => ({
+          id: file.id,
+          name: file.name,
+          thumbUrl: file.thumbnailLink
+            ? file.thumbnailLink.replace(/=s\d+.*$/, '=s600')
+            : `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`,
+          previewUrl: `https://drive.google.com/file/d/${file.id}/preview`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
+          driveUrl: file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`
+        }));
+
+        filteredPdfs = [...allPdfs];
+        renderPdfs(filteredPdfs);
 
         allPhotos = photos.map(file => {
           let thumb = file.thumbnailLink
@@ -734,6 +855,87 @@
       lucide.createIcons();
     }
 
+    // Render Dokumen PDF (Mendukung Grid & List Mode)
+    function renderPdfs(pdfs) {
+      const container = document.getElementById("pdfGrid");
+      const section = document.getElementById("pdfSection");
+      const badge = document.getElementById("pdfCountBadge");
+      container.innerHTML = "";
+
+      if (!pdfs || pdfs.length === 0) {
+        section.classList.add("hidden");
+        badge.innerText = "0";
+        return;
+      }
+
+      section.classList.remove("hidden");
+      badge.innerText = pdfs.length;
+      const t = translations[currentLang] || translations.id;
+
+      if (currentViewMode === "grid") {
+        container.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3.5";
+        pdfs.forEach((pdf, index) => {
+          const card = document.createElement("div");
+          card.className = "folder-card group relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-slate-200 cursor-pointer shadow-sm hover:shadow-lg hover:border-rose-300 transition flex flex-col";
+          card.onclick = () => openPdfModal(index);
+          const safeName = escapeHtml(pdf.name);
+
+          card.innerHTML = `
+            <div class="relative flex-1 bg-rose-50/60 overflow-hidden flex items-center justify-center">
+              <img src="${pdf.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+              <div class="hidden flex-col items-center justify-center text-rose-500 p-4">
+                <i data-lucide="file-text" class="w-10 h-10 sm:w-12 sm:h-12"></i>
+              </div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold shadow">PDF</span>
+            </div>
+            <div class="p-2 sm:p-2.5 bg-white border-t border-slate-100">
+              <p class="text-[11px] sm:text-xs font-bold text-slate-800 group-hover:text-rose-600 truncate">${safeName}</p>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.className = "flex flex-col gap-2";
+        pdfs.forEach((pdf, index) => {
+          const card = document.createElement("div");
+          card.className = "folder-card flex items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white hover:bg-rose-50/50 border border-slate-200 hover:border-rose-300 transition shadow-sm hover:shadow-md cursor-pointer group";
+          card.onclick = () => openPdfModal(index);
+          const safeName = escapeHtml(pdf.name);
+
+          card.innerHTML = `
+            <div class="relative w-[52px] h-[52px] sm:w-[64px] sm:h-[64px] rounded-lg sm:rounded-xl overflow-hidden bg-rose-50 flex-shrink-0 border border-rose-100 flex items-center justify-center">
+              <img src="${pdf.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+              <div class="hidden text-rose-500 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0 pr-1">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-rose-600 truncate leading-snug">${safeName}</h4>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">${t.pdfItem}</span>
+                <span class="text-[10px] text-slate-400 font-mono">#${index + 1}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <span class="hidden xs:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 group-hover:bg-rose-600 text-rose-600 group-hover:text-white text-xs font-semibold transition">
+                <span>${t.viewPdf}</span>
+                <i data-lucide="file-search" class="w-3.5 h-3.5"></i>
+              </span>
+              <div class="xs:hidden p-1.5 text-slate-400 group-hover:text-rose-600">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+      lucide.createIcons();
+    }
+
     // Render Foto (Mendukung Grid & List Mode)
     function renderPhotos(photos) {
       const container = document.getElementById("photoGrid");
@@ -744,13 +946,19 @@
       photoCount.innerText = photos.length;
 
       const hasFolders = !document.getElementById("folderSection").classList.contains("hidden");
-      if ((!photos || photos.length === 0) && !hasFolders) {
+      const hasPdfs = !document.getElementById("pdfSection").classList.contains("hidden");
+      if ((!photos || photos.length === 0) && !hasFolders && !hasPdfs) {
         emptyState.classList.remove("hidden");
         container.classList.add("hidden");
         return;
       }
 
       emptyState.classList.add("hidden");
+      if (!photos || photos.length === 0) {
+        container.classList.add("hidden");
+        return;
+      }
+
       container.classList.remove("hidden");
       const t = translations[currentLang] || translations.id;
 
@@ -760,13 +968,14 @@
           const card = document.createElement("div");
           card.className = "image-card group relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-slate-200 cursor-pointer shadow-sm hover:shadow-lg hover:border-sky-300 transition";
           card.onclick = () => openLightbox(index);
+          const safeName = escapeHtml(photo.name);
 
           card.innerHTML = `
-            <img src="${photo.thumbUrl}" alt="${photo.name}" loading="lazy" referrerpolicy="no-referrer"
+            <img src="${photo.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/f8fafc/94a3b8?text=Foto';">
             <div class="image-overlay absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-2 sm:p-3">
-              <p class="text-[11px] sm:text-xs font-semibold text-white truncate drop-shadow">${photo.name}</p>
+              <p class="text-[11px] sm:text-xs font-semibold text-white truncate drop-shadow">${safeName}</p>
             </div>
           `;
           container.appendChild(card);
@@ -778,15 +987,16 @@
           const card = document.createElement("div");
           card.className = "image-card flex items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 transition shadow-sm hover:shadow-md cursor-pointer group";
           card.onclick = () => openLightbox(index);
+          const safeName = escapeHtml(photo.name);
 
           card.innerHTML = `
-            <div class="w-13 h-13 sm:w-16 sm:h-16 w-[52px] h-[52px] sm:w-[64px] sm:h-[64px] rounded-lg sm:rounded-xl overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-100">
-              <img src="${photo.thumbUrl}" alt="${photo.name}" loading="lazy" referrerpolicy="no-referrer"
+            <div class="w-[52px] h-[52px] sm:w-[64px] sm:h-[64px] rounded-lg sm:rounded-xl overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-100">
+              <img src="${photo.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                    onerror="this.onerror=null; this.src='https://placehold.co/200x200/f8fafc/94a3b8?text=Foto';">
             </div>
             <div class="flex-1 min-w-0 pr-1">
-              <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate leading-snug">${photo.name}</h4>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate leading-snug">${safeName}</h4>
               <div class="flex items-center gap-1.5 mt-0.5">
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium">${t.photoItem}</span>
                 <span class="text-[10px] text-slate-400 font-mono">#${index + 1}</span>
@@ -864,14 +1074,17 @@
       lucide.createIcons();
     }
 
-    // Pencarian Foto
+    // Pencarian Foto & PDF
     function handleSearch(keyword) {
       keyword = keyword.toLowerCase().trim();
       if (!keyword) {
         filteredPhotos = [...allPhotos];
+        filteredPdfs = [...allPdfs];
       } else {
         filteredPhotos = allPhotos.filter(p => p.name.toLowerCase().includes(keyword));
+        filteredPdfs = allPdfs.filter(p => p.name.toLowerCase().includes(keyword));
       }
+      renderPdfs(filteredPdfs);
       renderPhotos(filteredPhotos);
     }
 
@@ -911,8 +1124,58 @@
       updateLightboxContent();
     }
 
+    // PDF Viewer Modal
+    function openPdfModal(index) {
+      currentPdfIndex = index;
+      updatePdfModalContent();
+      document.getElementById("pdfModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePdfModal() {
+      document.getElementById("pdfModal").classList.add("hidden");
+      document.getElementById("pdfViewerFrame").src = "";
+      document.body.style.overflow = "auto";
+    }
+
+    function updatePdfModalContent() {
+      const pdf = filteredPdfs[currentPdfIndex];
+      if (!pdf) return;
+
+      document.getElementById("pdfModalCounter").innerText = `${currentPdfIndex + 1} / ${filteredPdfs.length}`;
+      document.getElementById("pdfModalFileName").innerText = pdf.name;
+      document.getElementById("pdfFrameLoading").classList.remove("hidden");
+      document.getElementById("pdfViewerFrame").src = pdf.previewUrl;
+      document.getElementById("pdfDownloadBtn").href = pdf.downloadUrl;
+      document.getElementById("pdfOpenInDrive").href = pdf.driveUrl;
+
+      const hasMultiple = filteredPdfs.length > 1;
+      document.getElementById("pdfPrevBtn").classList.toggle("hidden", !hasMultiple);
+      document.getElementById("pdfNextBtn").classList.toggle("hidden", !hasMultiple);
+    }
+
+    function nextPdf() {
+      if (filteredPdfs.length <= 1) return;
+      currentPdfIndex = (currentPdfIndex + 1) % filteredPdfs.length;
+      updatePdfModalContent();
+    }
+
+    function prevPdf() {
+      if (filteredPdfs.length <= 1) return;
+      currentPdfIndex = (currentPdfIndex - 1 + filteredPdfs.length) % filteredPdfs.length;
+      updatePdfModalContent();
+    }
+
     function setupKeyboardNavigation() {
       window.addEventListener("keydown", (e) => {
+        const pdfModal = document.getElementById("pdfModal");
+        if (!pdfModal.classList.contains("hidden")) {
+          if (e.key === "ArrowRight") nextPdf();
+          if (e.key === "ArrowLeft") prevPdf();
+          if (e.key === "Escape") closePdfModal();
+          return;
+        }
+
         const lb = document.getElementById("lightboxModal");
         if (lb.classList.contains("hidden")) return;
         if (e.key === "ArrowRight") nextPhoto();
@@ -945,9 +1208,11 @@
     function showLoading(isLoading) {
       const skeleton = document.getElementById("loadingSkeleton");
       const grid = document.getElementById("photoGrid");
+      const pdfSection = document.getElementById("pdfSection");
       if (isLoading) {
         skeleton.classList.remove("hidden");
         grid.classList.add("hidden");
+        pdfSection.classList.add("hidden");
       } else {
         skeleton.classList.add("hidden");
       }
