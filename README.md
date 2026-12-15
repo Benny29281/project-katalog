@@ -1,63 +1,63 @@
-# Panduan Lengkap Web Galeri Foto Google Drive + GitHub Pages
+# IPT KATALOG — Cloudflare Pages + GitHub (Akses Aman di Cina)
 
-Web ini menghubungkan folder Google Drive Anda ke website modern yang dihosting gratis di GitHub Pages.
-
----
-
-## 📌 Langkah 1: Siapkan Folder Google Drive
-
-1. Buka [Google Drive](https://drive.google.com).
-2. Klik kanan pada folder foto Anda ➡️ Pilih **Bagikan (Share)** ➡️ **Bagikan**.
-3. Di bagian **Akses umum (General access)**, ubah dari *Dibatasi (Restricted)* menjadi **"Siapa saja yang memiliki link" (Anyone with the link)** dengan peran **Pelihat (Viewer)**.
-4. Klik **Salin link**. Linknya akan terlihat seperti ini:
-   ```text
-   https://drive.google.com/drive/folders/1aBcDeFgHiJkLmNoPqRsTuVwXyZ?usp=sharing
-   ```
-5. **Ambil Folder ID-nya**: Kodenya adalah bagian setelah `/folders/`:
-   👉 `1aBcDeFgHiJkLmNoPqRsTuVwXyZ` *(Simpan kode ini)*.
+Website katalog foto, subfolder, dan PDF tanpa bergantung pada Google Drive API, sehingga foto dan PDF **bisa dibuka di Cina tanpa VPN**.
 
 ---
 
-## 🔑 Langkah 2: Buat Google Drive API Key (100% Gratis)
+## 📁 Struktur Folder
 
-1. Buka [Google Cloud Console](https://console.cloud.google.com/).
-2. Buat project baru (misal beri nama `Galeri Foto`).
-3. Di menu pencarian atas, cari **"Google Drive API"** ➡️ Klik dan tekan tombol **Enable (Aktifkan)**.
-4. Masuk ke tab **Credentials** di sebelah kiri ➡️ Klik **+ Create Credentials** ➡️ Pilih **API Key**.
-5. Kunci API Anda akan muncul (contoh: `AIzaSyD...`).
-6. Salin API Key tersebut *(Simpan kunci ini)*.
-
----
-
-## 🚀 Langkah 3: Deploy Gratis ke GitHub Pages
-
-1. Buka akun [GitHub](https://github.com) Anda.
-2. Klik tombol **New** untuk membuat repository baru:
-   - Nama repo: misalnya `galeri-foto`
-   - Pilih: **Public**
-   - Centang: *Add a README file*
-   - Klik **Create repository**.
-3. Di dalam repository baru tersebut, klik **Add file** ➡️ **Upload files**.
-4. Drag dan drop file `index.html` ini ke sana, lalu klik **Commit changes**.
-5. Masuk ke tab **Settings** di repository tersebut:
-   - Klik menu **Pages** di kolom kiri.
-   - Di bagian *Build and deployment* ➡️ *Branch*, ubah dari `None` menjadi **`main`** (folder `/root`).
-   - Klik tombol **Save**.
-6. Tunggu sekitar 1–2 menit, refresh halaman Settings Pages. Link website Anda akan muncul, contohnya:
-   ```text
-   https://username-anda.github.io/galeri-foto/
-   ```
+```text
+.
+├── index.html                        # Tampilan katalog (baca catalog.json)
+├── catalog.json                      # Daftar isi otomatis (dibuat oleh script)
+├── generate-catalog.js               # Script pembuat catalog.json
+├── .github/workflows/update-catalog.yml  # GitHub Actions otomatis
+└── media/                            # Taruh folder, foto & PDF di sini
+```
 
 ---
 
-## ⚙️ Langkah 4: Hubungkan Web dengan Google Drive Anda
+## 🚀 Langkah 1: Push ke GitHub
 
-1. Buka link website GitHub Pages Anda.
-2. Klik tombol **Konfigurasi** (ikon gear di pojok kanan atas):
-   - Masukkan **Folder ID** Google Drive Anda.
-   - Masukkan **Google Drive API Key** Anda.
-   - Klik **Simpan & Sinkronkan**.
-3. Selesai! Semua foto dan subfolder yang ada di Google Drive Anda akan langsung tampil di website.
+Upload semua file di folder ini (termasuk folder `media/` dan `.github/`) ke repository GitHub Anda (branch `main`).
 
-### 💡 Cara Menambah Foto Baru:
-Anda cukup buka Google Drive di HP atau Laptop, lalu upload foto seperti biasa. Foto akan langsung otomatis muncul di website tanpa perlu edit kode lagi!
+> Pastikan di GitHub: **Settings → Actions → General → Workflow permissions** disetel ke **Read and write permissions**, supaya GitHub Actions bisa meng-update `catalog.json` otomatis.
+
+---
+
+## ☁️ Langkah 2: Deploy Gratis ke Cloudflare Pages
+
+1. Buka [dash.cloudflare.com](https://dash.cloudflare.com) dan login/daftar gratis.
+2. Masuk ke **Workers & Pages → Create → Pages → Connect to Git**.
+3. Pilih repository GitHub katalog Anda.
+4. Di pengaturan build:
+   - **Framework preset:** `None`
+   - **Build command:** *(kosongkan)*
+   - **Build output directory:** `/` *(atau titik `.`)*
+5. Klik **Save and Deploy**.
+6. Tunggu ±1 menit. Website Anda langsung online di `https://nama-project.pages.dev` (atau bisa hubungkan custom domain sendiri agar makin stabil di Cina).
+
+---
+
+## 📤 Langkah 3: Cara Upload Foto & PDF Nanti
+
+### Cara A: Langsung lewat Website GitHub (HP / Laptop)
+1. Buka repository GitHub Anda → masuk ke folder `media/`.
+   - Untuk membuat subfolder baru: klik **Add file → Create new file**, ketik `media/NamaFolder/.gitkeep`, lalu commit.
+2. Klik **Add file → Upload files**.
+3. Drag & drop foto (`.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.bmp`, `.avif`) atau file `.pdf`.
+4. Klik **Commit changes**.
+5. **Selesai!** GitHub Actions otomatis menjalankan `generate-catalog.js` untuk meng-update `catalog.json`, lalu Cloudflare Pages otomatis men-deploy ulang dalam ±1 menit.
+
+### Cara B: Lewat Laptop (GitHub Desktop / Git)
+1. Masukkan folder, foto, dan PDF ke dalam folder `media/` di komputer.
+2. *(Opsional)* Jalankan `node generate-catalog.js` di terminal untuk memperbarui `catalog.json` secara lokal.
+3. Commit dan Push ke GitHub.
+
+---
+
+## ⚠️ Batas & Tips
+
+- **Ukuran file:** Maks. **25 MB per file** di Cloudflare Pages. Kompres foto ke ±150–300 KB agar cepat terbuka di HP & jaringan Cina.
+- **Nama file:** Bebas (mendukung spasi dan huruf Mandarin/中文), hindari karakter khusus seperti `#`, `?`, atau `%`.
+- **Preview PDF di HP:** Jika browser HP tidak menampilkan preview PDF di dalam modal, pengunjung bisa menekan tombol **Buka File** atau ikon **Download** di kanan atas.

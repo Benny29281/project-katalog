@@ -5,17 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IPT KATALOG</title>
-  <!-- Anti-block referrer untuk gambar Google Drive -->
-  <meta name="referrer" content="no-referrer">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
-
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
     }
 
     .folder-card {
@@ -50,7 +46,7 @@
             class="text-sm sm:text-base md:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">IPT
             KATALOG</h1>
           <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"
-            title="Live Sync"></span>
+            title="Live Catalog"></span>
         </div>
       </div>
 
@@ -65,24 +61,10 @@
           <span id="langLabel">中文</span>
         </button>
 
-        <!-- Open in Drive Button -->
-        <a id="openDriveBtn" href="#" target="_blank" rel="noopener noreferrer"
-          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
-          <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
-          <span id="t-openDrive">Buka di Drive</span>
-        </a>
-
         <!-- Refresh Button -->
-        <button onclick="refreshCurrentFolder()" title="Muat Ulang / 刷新"
+        <button onclick="refreshCatalog()" title="Muat Ulang / 刷新"
           class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-slate-600 hover:text-sky-600 bg-slate-100 hover:bg-sky-50 border border-slate-200 transition">
           <i data-lucide="refresh-cw" class="w-4 h-4" id="refreshIcon"></i>
-        </button>
-
-        <!-- Settings Button (Biru Muda Primer) -->
-        <button onclick="openSettingsModal()" title="Pengaturan / 设置"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition">
-          <i data-lucide="settings" class="w-4 h-4"></i>
-          <span class="hidden sm:inline" id="t-config">Pengaturan</span>
         </button>
 
       </div>
@@ -106,7 +88,7 @@
         <!-- Search Input -->
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input type="text" id="searchInput" placeholder="Cari foto di folder ini..."
+          <input type="text" id="searchInput" placeholder="Cari foto atau PDF di folder ini..."
             oninput="handleSearch(this.value)"
             class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition shadow-sm placeholder:text-slate-400">
         </div>
@@ -124,14 +106,12 @@
             class="p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition"
             title="Tampilan Daftar (List)">
             <i data-lucide="list" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline" id="t-viewList">List</span>
+            <span class="hidden sm:inline" id="t-viewList">Daftar</span>
           </button>
         </div>
       </div>
 
     </div>
-
-
 
     <!-- Error Debug Banner -->
     <div id="errorBanner" class="hidden mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 shadow-sm">
@@ -144,23 +124,6 @@
           <div id="errorSuggestion" class="text-slate-600 space-y-1 mt-2"></div>
         </div>
       </div>
-    </div>
-
-    <!-- Unconfigured Setup Prompt -->
-    <div id="setupNotice" class="hidden mt-8 p-8 rounded-2xl bg-white border border-slate-200 text-center shadow-sm">
-      <div
-        class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3.5 shadow-md shadow-sky-500/10">
-        <i data-lucide="key" class="w-7 h-7"></i>
-      </div>
-      <h3 class="text-base sm:text-lg font-bold text-slate-900" id="t-setupTitle">Hubungkan ke Google Drive Anda</h3>
-      <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1 mb-5" id="t-setupDesc">
-        Masukkan ID Folder Google Drive dan Google API Key untuk mulai menampilkan folder & foto secara otomatis.
-      </p>
-      <button onclick="openSettingsModal()"
-        class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-xs sm:text-sm font-semibold text-white transition shadow-md shadow-sky-500/25 inline-flex items-center gap-2">
-        <i data-lucide="settings" class="w-4 h-4"></i>
-        <span id="t-setupBtn">Buka Pengaturan Sekarang</span>
-      </button>
     </div>
 
     <!-- ==================== SUBFOLDERS SECTION ==================== -->
@@ -236,9 +199,9 @@
           class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-500 mb-3">
           <i data-lucide="folder-open" class="w-7 h-7"></i>
         </div>
-        <p class="text-sm font-bold text-slate-700" id="t-emptyTitle">Belum ada foto atau subfolder di sini</p>
+        <p class="text-sm font-bold text-slate-700" id="t-emptyTitle">Belum ada foto, PDF, atau subfolder di sini</p>
         <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto" id="t-emptyDesc">
-          Silakan upload foto atau buat folder baru di Google Drive Anda.
+          Silakan upload foto atau PDF ke dalam folder media/ di repository GitHub Anda.
         </p>
       </div>
 
@@ -264,14 +227,14 @@
           File</h4>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <a id="lbDownloadBtn" href="#" target="_blank" download
+        <a id="lbDownloadBtn" href="#" download
           class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
           title="Download">
           <i data-lucide="download" class="w-4 h-4"></i>
         </a>
-        <a id="lbOpenInDrive" href="#" target="_blank"
+        <a id="lbOpenFile" href="#" target="_blank" rel="noopener noreferrer"
           class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
-          title="Buka di Drive">
+          title="Buka di Tab Baru">
           <i data-lucide="external-link" class="w-4 h-4"></i>
         </a>
         <button onclick="closeLightbox()"
@@ -291,7 +254,7 @@
       </button>
 
       <!-- Main Image -->
-      <img id="lbImage" src="" alt="Preview" referrerpolicy="no-referrer"
+      <img id="lbImage" src="" alt="Preview"
         class="max-h-[75vh] max-w-full object-contain rounded-lg sm:rounded-xl shadow-2xl transition duration-300">
 
       <!-- Next Button (Biru Muda Hover) -->
@@ -330,16 +293,16 @@
           title="PDF Berikutnya">
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
-        <a id="pdfDownloadBtn" href="#" target="_blank" download
+        <a id="pdfDownloadBtn" href="#" download
           class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white transition"
           title="Download PDF">
           <i data-lucide="download" class="w-4 h-4"></i>
         </a>
-        <a id="pdfOpenInDrive" href="#" target="_blank" rel="noopener noreferrer"
+        <a id="pdfOpenFile" href="#" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-sky-500 text-white text-xs font-medium transition"
-          title="Buka di Drive">
+          title="Buka di Tab Baru">
           <i data-lucide="external-link" class="w-4 h-4"></i>
-          <span class="hidden sm:inline" id="t-pdfOpenDrive">Buka di Drive</span>
+          <span class="hidden sm:inline" id="t-pdfOpenFile">Buka File</span>
         </a>
         <button onclick="closePdfModal()"
           class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-rose-600 text-white transition"
@@ -356,134 +319,48 @@
         <span id="t-pdfLoading">Memuat preview PDF...</span>
       </div>
       <iframe id="pdfViewerFrame" src="" title="PDF Preview"
-        class="relative z-10 w-full h-full border-0 bg-transparent"
-        allow="autoplay"
+        class="relative z-10 w-full h-full border-0 bg-white"
         onload="document.getElementById('pdfFrameLoading').classList.add('hidden')"></iframe>
     </div>
 
     <!-- PDF Modal Footer Tip -->
     <div class="text-center text-[11px] sm:text-xs text-slate-400 pt-2" id="t-pdfNavTip">
-      Jika preview tidak muncul, klik Buka di Drive di kanan atas &bull; Tekan Esc untuk keluar
-    </div>
-  </div>
-
-  <!-- ==================== SETTINGS MODAL (MODERN PUTIH) ==================== -->
-  <div id="settingsModal"
-    class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-        <div class="flex items-center gap-2.5">
-          <div class="p-2.5 rounded-xl bg-sky-100 text-sky-600">
-            <i data-lucide="sliders" class="w-5 h-5"></i>
-          </div>
-          <h3 class="text-base font-bold text-slate-900" id="t-modalTitle">Konfigurasi Google Drive</h3>
-        </div>
-        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="settingsForm" onsubmit="saveSettings(event)" class="mt-4 space-y-4">
-        <!-- Site Title -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1" id="t-lblSiteTitle">Judul Website</label>
-          <input type="text" id="inputSiteTitle" placeholder="Misal: IPT KATALOG"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition">
-        </div>
-
-        <!-- Root Folder ID -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">
-            <span id="t-lblFolderId">Google Drive Folder ID (atau Link Folder)</span>
-            <span class="text-rose-500">*</span>
-          </label>
-          <input type="text" id="inputFolderId" required placeholder="Paste link folder atau kode ID folder"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition font-mono">
-          <p class="text-[11px] text-slate-500 mt-1" id="t-lblFolderDesc">
-            Bisa langsung paste link Google Drive lengkap. Pastikan folder disetel ke <strong>"Siapa saja yang memiliki
-              link"</strong> (Viewer).
-          </p>
-        </div>
-
-        <!-- Google Drive API Key -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">
-            <span id="t-lblApiKey">Google Drive API Key</span>
-            <span class="text-rose-500">*</span>
-          </label>
-          <input type="text" id="inputApiKey" required placeholder="AIzaSyD..."
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 transition font-mono">
-          <p class="text-[11px] text-slate-500 mt-1" id="t-lblApiDesc">
-            Di Google Cloud Console, pastikan <em>Set application restrictions</em> disetel ke <strong>None (Tidak
-              ada)</strong>.
-          </p>
-        </div>
-
-        <!-- Buttons -->
-        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
-          <button type="button" onclick="closeSettingsModal()"
-            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
-            id="t-btnCancel">
-            Batal
-          </button>
-          <button type="submit"
-            class="px-5 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition"
-            id="t-btnSave">
-            Simpan & Sinkronkan
-          </button>
-        </div>
-      </form>
+      Jika preview tidak muncul (mis. di HP), klik Buka File atau ikon Download di kanan atas &bull; Tekan Esc untuk keluar
     </div>
   </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // ========================================================
-    // PENGATURAN UTAMA (Agar langsung connect di SEMUA HP & Laptop)
-    // ========================================================
-    const DEFAULT_CONFIG = {
-      siteTitle: "IPT KATALOG",
-      folderId: "1Te8L0Aht1itPzNGDeBWoNPrgAhyrZS8l",
-      apiKey: "AIzaSyCRa-GYkTw6QLpNs6UZdtgTkBSbpGaz1Ao"
-    };
+    const SITE_TITLE = "IPT KATALOG";
+    const CATALOG_URL = "./catalog.json";
+    const FALLBACK_IMAGE =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f8fafc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="20">Foto</text></svg>`
+      );
 
     // I18N Kamus Bahasa (Indonesian & Chinese / 中文)
     const translations = {
       id: {
         langName: "中文",
         siteDefault: "IPT KATALOG",
-        syncLive: "Sync Google Drive Real-time",
-        openDrive: "Buka di Drive",
-        config: "Pengaturan",
+        openFile: "Buka File",
         searchPlaceholder: "Cari foto atau PDF di folder ini...",
-        setupTitle: "Hubungkan ke Google Drive Anda",
-        setupDesc: "Masukkan ID Folder Google Drive dan Google API Key untuk mulai menampilkan folder & foto secara otomatis.",
-        setupBtn: "Buka Pengaturan Sekarang",
         foldersTitle: "Folder / Album",
         pdfsTitle: "Dokumen PDF",
         photosTitle: "Foto",
         allAlbums: "Semua Album",
         emptyTitle: "Belum ada foto, PDF, atau subfolder di sini",
-        emptyDesc: "Silakan upload foto/PDF atau buat folder baru di Google Drive Anda.",
+        emptyDesc: "Silakan upload foto atau PDF ke dalam folder media/ di repository GitHub Anda.",
         footerText: "Dibuat oleh Benny Dwiyanto",
         navTip: "Gunakan panah kiri/kanan (← →) atau swipe untuk navigasi &bull; Tekan Esc untuk keluar",
-        pdfNavTip: "Jika preview tidak muncul, klik Buka di Drive di kanan atas &bull; Tekan Esc untuk keluar",
+        pdfNavTip: "Jika preview tidak muncul (mis. di HP), klik Buka File atau ikon Download di kanan atas &bull; Tekan Esc untuk keluar",
         pdfLoading: "Memuat preview PDF...",
-        modalTitle: "Konfigurasi Google Drive",
-        lblSiteTitle: "Judul Website",
-        lblFolderId: "Google Drive Folder ID (atau Link Folder)",
-        lblFolderDesc: "Bisa langsung paste link Google Drive lengkap. Pastikan folder disetel ke 'Siapa saja yang memiliki link' (Viewer).",
-        lblApiKey: "Google Drive API Key",
-        lblApiDesc: "Di Google Cloud Console, pastikan Set application restrictions disetel ke None (Tidak ada).",
-        btnCancel: "Batal",
-        btnSave: "Simpan & Sinkronkan",
-        loading: "Memuat dari Drive...",
-        syncDone: "Terakhir sync: ",
+        loading: "Memuat katalog...",
+        syncDone: "Diperbarui: ",
         syncFailed: "Gagal memuat!",
         connError: "Koneksi Bermasalah",
-        errBlocked: "Domain diblokir oleh Google API Key. Di Google Cloud Console > Credentials > API Key, ubah Application restrictions menjadi 'None'.",
-        errNotFound: "Folder tidak ditemukan! Pastikan Folder ID benar dan sudah diatur ke 'Siapa saja yang memiliki link' (Viewer).",
-        errInvalidKey: "Kunci API tidak valid! Pastikan Anda sudah mengaktifkan 'Google Drive API' di Google Cloud Console.",
+        errCatalog: "Pastikan file catalog.json tersedia di folder yang sama dengan index.html dan situs dibuka melalui server (bukan double-click file lokal).",
         viewGrid: "Grid",
         viewList: "Daftar",
         viewPhoto: "Lihat",
@@ -495,38 +372,23 @@
       zh: {
         langName: "ID",
         siteDefault: "IPT 目录 (KATALOG)",
-        syncLive: "谷歌云端硬盘实时同步",
-        openDrive: "在云端打开",
-        config: "设置",
+        openFile: "打开文件",
         searchPlaceholder: "搜索相册中的照片或 PDF...",
-        setupTitle: "连接至您的谷歌云端硬盘",
-        setupDesc: "输入谷歌云端硬盘文件夹ID和API密钥，即刻自动展示您的文件夹与照片相册。",
-        setupBtn: "立即打开设置",
         foldersTitle: "相册文件夹",
         pdfsTitle: "PDF 文档",
         photosTitle: "照片",
         allAlbums: "全部相册",
         emptyTitle: "当前文件夹暂无照片、PDF 或子文件夹",
-        emptyDesc: "请直接在您的谷歌云端硬盘中上传文件或创建新文件夹。",
+        emptyDesc: "请在 GitHub 仓库的 media/ 文件夹中上传照片或 PDF 文件。",
         footerText: "由 Benny Dwiyanto 制作",
         navTip: "使用左右箭头键 (← →) 切换照片 &bull; 按 Esc 退出全屏",
-        pdfNavTip: "若无法预览，请点击右上角“在云端打开” &bull; 按 Esc 退出",
+        pdfNavTip: "若手机浏览器无法直接预览，请点击右上角“打开文件”或下载图标 &bull; 按 Esc 退出",
         pdfLoading: "正在加载 PDF 预览...",
-        modalTitle: "谷歌云端硬盘设置",
-        lblSiteTitle: "网站标题",
-        lblFolderId: "文件夹ID（或直接粘贴完整链接）",
-        lblFolderDesc: "可直接粘贴完整的Google Drive文件夹链接。请确保权限设为“任何拥有链接的用户均可查看”。",
-        lblApiKey: "Google Drive API 密钥",
-        lblApiDesc: "在 Google Cloud Console 中，请确保应用限制（Application restrictions）设置为“无 (None)”。",
-        btnCancel: "取消",
-        btnSave: "保存并同步",
-        loading: "正在同步云端...",
-        syncDone: "同步完成: ",
+        loading: "正在加载目录...",
+        syncDone: "更新于: ",
         syncFailed: "加载失败！",
         connError: "连接异常",
-        errBlocked: "访问被 Google API Key 限制拦截。请在 Google Cloud Console 中将应用限制设置为“无 (None)”。",
-        errNotFound: "未找到文件夹！请确保已将该文件夹权限设置为“任何拥有链接者均可查看”。",
-        errInvalidKey: "API密钥无效，请确认已在 Google Cloud Console 中启用了 Google Drive API。",
+        errCatalog: "请确认 catalog.json 与 index.html 在同一目录，并通过网站地址访问。",
         viewGrid: "网格",
         viewList: "列表",
         viewPhoto: "查看",
@@ -539,9 +401,8 @@
 
     // State Variables
     let currentLang = localStorage.getItem("gdrive_gallery_lang") || "id";
-    let currentViewMode = localStorage.getItem("gdrive_gallery_view") || "list"; // default list
-    let config = { ...DEFAULT_CONFIG };
-    let currentFolder = { id: "", name: "" };
+    let currentViewMode = localStorage.getItem("gdrive_gallery_view") || "list";
+    let rootCatalog = null;
     let folderHistory = [];
     let currentSubfolders = [];
     let allPhotos = [];
@@ -550,8 +411,8 @@
     let allPdfs = [];
     let filteredPdfs = [];
     let currentPdfIndex = 0;
+    let pdfLoadingTimer = null;
 
-    // Escape HTML agar nama file dengan karakter khusus aman
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -561,13 +422,19 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
     // Inisialisasi Aplikasi
     document.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       applyLanguage(currentLang);
-      loadConfig();
       updateViewModeUI();
-      initGallery();
+      loadCatalog();
       setupKeyboardNavigation();
       setupTouchSwipe();
     });
@@ -611,12 +478,7 @@
     function applyLanguage(lang) {
       const t = translations[lang] || translations.id;
       document.getElementById("langLabel").innerText = t.langName;
-      document.getElementById("t-openDrive").innerText = t.openDrive;
-      document.getElementById("t-config").innerText = t.config;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("t-setupTitle").innerText = t.setupTitle;
-      document.getElementById("t-setupDesc").innerText = t.setupDesc;
-      document.getElementById("t-setupBtn").innerText = t.setupBtn;
       document.getElementById("t-foldersTitle").innerText = t.foldersTitle;
       document.getElementById("t-pdfsTitle").innerText = t.pdfsTitle;
       document.getElementById("t-photosTitle").innerText = t.photosTitle;
@@ -625,174 +487,79 @@
       document.getElementById("t-footerText").innerHTML = t.footerText;
       document.getElementById("t-navTip").innerHTML = t.navTip;
       document.getElementById("t-pdfNavTip").innerHTML = t.pdfNavTip;
-      document.getElementById("t-pdfOpenDrive").innerText = t.openDrive;
+      document.getElementById("t-pdfOpenFile").innerText = t.openFile;
       document.getElementById("t-pdfLoading").innerText = t.pdfLoading;
-      document.getElementById("t-modalTitle").innerText = t.modalTitle;
-      document.getElementById("t-lblSiteTitle").innerText = t.lblSiteTitle;
-      document.getElementById("t-lblFolderId").innerText = t.lblFolderId;
-      document.getElementById("t-lblFolderDesc").innerHTML = t.lblFolderDesc;
-      document.getElementById("t-lblApiKey").innerText = t.lblApiKey;
-      document.getElementById("t-lblApiDesc").innerHTML = t.lblApiDesc;
-      document.getElementById("t-btnCancel").innerText = t.btnCancel;
-      document.getElementById("t-btnSave").innerText = t.btnSave;
       if (document.getElementById("t-viewGrid")) document.getElementById("t-viewGrid").innerText = t.viewGrid;
       if (document.getElementById("t-viewList")) document.getElementById("t-viewList").innerText = t.viewList;
+      document.getElementById("errorTitle").innerText = `${t.connError} / 连接异常`;
 
-      if (!config.siteTitle) {
-        document.getElementById("siteTitle").innerText = t.siteDefault;
-      }
+      document.getElementById("siteTitle").innerText = SITE_TITLE || t.siteDefault;
+      document.title = SITE_TITLE || t.siteDefault;
     }
 
-    // Pembersih Folder ID otomatis
-    function cleanFolderId(input) {
-      if (!input) return "";
-      input = input.trim();
-      const folderMatch = input.match(/\/folders\/([a-zA-Z0-9_-]+)/);
-      if (folderMatch && folderMatch[1]) return folderMatch[1];
-      const idMatch = input.match(/id=([a-zA-Z0-9_-]+)/);
-      if (idMatch && idMatch[1]) return idMatch[1];
-      return input.split("?")[0].replace(/\/+$/, "");
-    }
-
-    // Load Konfigurasi
-    function loadConfig() {
-      config = { ...DEFAULT_CONFIG };
-
-      const savedConfig = localStorage.getItem("gdrive_gallery_cfg");
-      if (savedConfig) {
-        try {
-          const parsed = JSON.parse(savedConfig);
-          if (!DEFAULT_CONFIG.folderId && parsed.folderId) config.folderId = parsed.folderId;
-          if (!DEFAULT_CONFIG.apiKey && parsed.apiKey) config.apiKey = parsed.apiKey;
-          if (parsed.siteTitle) config.siteTitle = parsed.siteTitle;
-        } catch (e) {
-          console.error(e);
-        }
-      }
-
-      if (config.folderId) config.folderId = cleanFolderId(config.folderId);
-
-      if (config.siteTitle) {
-        document.getElementById("siteTitle").innerText = config.siteTitle;
-        document.title = config.siteTitle;
-      }
-    }
-
-    // Inisialisasi Galeri
-    function initGallery() {
-      if (!config.folderId || !config.apiKey) {
-        document.getElementById("setupNotice").classList.remove("hidden");
-        document.getElementById("loadingSkeleton").classList.add("hidden");
-        return;
-      }
-
-      document.getElementById("setupNotice").classList.add("hidden");
-      const t = translations[currentLang];
-      currentFolder = { id: config.folderId, name: t.allAlbums };
-      folderHistory = [currentFolder];
-      fetchFolderContents(currentFolder.id);
-    }
-
-    // Ambil isi folder (Subfolder + PDF + Foto)
-    async function fetchFolderContents(folderId) {
-      updateBreadcrumbs();
+    // Muat catalog.json (tanpa ketergantungan Google Drive)
+    async function loadCatalog() {
       showLoading(true);
-      const t = translations[currentLang];
+      const t = translations[currentLang] || translations.id;
       document.getElementById("syncStatus").innerText = t.loading;
       document.getElementById("errorBanner").classList.add("hidden");
 
-      const driveUrl = `https://drive.google.com/drive/folders/${folderId}`;
-      document.getElementById("openDriveBtn").href = driveUrl;
-
       try {
-        const [subfolders, photos, pdfs] = await Promise.all([
-          queryDrive(`'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`),
-          queryDrive(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`),
-          queryDrive(`'${folderId}' in parents and mimeType = 'application/pdf' and trashed = false`)
-        ]);
-
-        currentSubfolders = subfolders;
-        renderFolders(subfolders);
-
-        allPdfs = pdfs.map(file => ({
-          id: file.id,
-          name: file.name,
-          thumbUrl: file.thumbnailLink
-            ? file.thumbnailLink.replace(/=s\d+.*$/, '=s600')
-            : `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`,
-          previewUrl: `https://drive.google.com/file/d/${file.id}/preview`,
-          downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
-          driveUrl: file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`
-        }));
-
-        filteredPdfs = [...allPdfs];
-        renderPdfs(filteredPdfs);
-
-        allPhotos = photos.map(file => {
-          let thumb = file.thumbnailLink
-            ? file.thumbnailLink.replace(/=s\d+.*$/, '=s800')
-            : `https://drive.google.com/thumbnail?id=${file.id}&sz=w800`;
-
-          let full = file.thumbnailLink
-            ? file.thumbnailLink.replace(/=s\d+.*$/, '=s2400')
-            : `https://drive.google.com/thumbnail?id=${file.id}&sz=w2400`;
-
-          return {
-            id: file.id,
-            name: file.name,
-            thumbUrl: thumb,
-            fullUrl: full,
-            downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
-            driveUrl: file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`
-          };
-        });
-
-        filteredPhotos = [...allPhotos];
-        renderPhotos(filteredPhotos);
-        document.getElementById("syncStatus").innerText = `${t.syncDone} ${new Date().toLocaleTimeString()}`;
-
-      } catch (err) {
-        console.error("Fetch Error:", err);
-        document.getElementById("syncStatus").innerText = t.syncFailed;
-
-        const errBanner = document.getElementById("errorBanner");
-        const errMsg = document.getElementById("errorMessage");
-        const errSugg = document.getElementById("errorSuggestion");
-
-        errBanner.classList.remove("hidden");
-        errMsg.innerText = err.message || "Unknown Error";
-
-        let raw = (err.message || "").toLowerCase();
-        if (raw.includes("requests from referer") || raw.includes("blocked")) {
-          errSugg.innerHTML = `<p class="font-medium text-amber-600">💡 ${t.errBlocked}</p>`;
-        } else if (raw.includes("file not found")) {
-          errSugg.innerHTML = `<p class="font-medium text-amber-600">💡 ${t.errNotFound}</p>`;
-        } else if (raw.includes("key not valid") || raw.includes("key_invalid")) {
-          errSugg.innerHTML = `<p class="font-medium text-amber-600">💡 ${t.errInvalidKey}</p>`;
+        const response = await fetch(`${CATALOG_URL}?v=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} (${CATALOG_URL})`);
         }
+        rootCatalog = await response.json();
+        if (rootCatalog.name) {
+          document.getElementById("siteTitle").innerText = rootCatalog.name;
+          document.title = rootCatalog.name;
+        }
+        folderHistory = [rootCatalog];
+        renderCurrentFolder();
+        document.getElementById("syncStatus").innerText = `${t.syncDone}${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        console.error("Catalog Error:", err);
+        document.getElementById("syncStatus").innerText = t.syncFailed;
+        document.getElementById("errorBanner").classList.remove("hidden");
+        document.getElementById("errorMessage").innerText = err.message || "Unknown Error";
+        document.getElementById("errorSuggestion").innerHTML = `<p class="font-medium text-amber-600">💡 ${t.errCatalog}</p>`;
       } finally {
         showLoading(false);
       }
     }
 
-    // Helper panggil Google Drive API
-    async function queryDrive(query) {
-      const url = new URL("https://www.googleapis.com/drive/v3/files");
-      url.searchParams.set("q", query);
-      url.searchParams.set("key", config.apiKey);
-      url.searchParams.set("fields", "files(id, name, mimeType, webViewLink, thumbnailLink, createdTime)");
-      url.searchParams.set("pageSize", "100");
-      url.searchParams.set("orderBy", "name asc");
-      url.searchParams.set("supportsAllDrives", "true");
-      url.searchParams.set("includeItemsFromAllDrives", "true");
+    function refreshCatalog() {
+      const icon = document.getElementById("refreshIcon");
+      icon.classList.add("animate-spin");
+      loadCatalog().finally(() => {
+        setTimeout(() => icon.classList.remove("animate-spin"), 500);
+      });
+    }
 
-      const response = await fetch(url);
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData?.error?.message || "Status " + response.status);
-      }
-      const data = await response.json();
-      return data.files || [];
+    function renderCurrentFolder() {
+      const current = folderHistory[folderHistory.length - 1] || { folders: [], photos: [], pdfs: [] };
+      document.getElementById("searchInput").value = "";
+
+      updateBreadcrumbs();
+
+      currentSubfolders = current.folders || [];
+      renderFolders(currentSubfolders);
+
+      allPdfs = (current.pdfs || []).map(file => ({
+        name: file.name,
+        url: file.url,
+        size: file.size || 0
+      }));
+      filteredPdfs = [...allPdfs];
+      renderPdfs(filteredPdfs);
+
+      allPhotos = (current.photos || []).map(file => ({
+        name: file.name,
+        url: file.url,
+        size: file.size || 0
+      }));
+      filteredPhotos = [...allPhotos];
+      renderPhotos(filteredPhotos);
     }
 
     // Render Subfolders (Mendukung Grid & List Mode)
@@ -813,16 +580,17 @@
 
       if (currentViewMode === "grid") {
         container.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3.5";
-        folders.forEach(f => {
+        folders.forEach((f, idx) => {
+          const safeName = escapeHtml(f.name);
           const card = document.createElement("button");
           card.className = "folder-card flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 text-left transition shadow-sm hover:shadow-md group";
-          card.onclick = () => openFolder(f.id, f.name);
+          card.onclick = () => openFolder(idx);
           card.innerHTML = `
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-sky-100 text-sky-600 group-hover:bg-sky-500 group-hover:text-white transition flex items-center justify-center flex-shrink-0 shadow-inner">
               <i data-lucide="folder" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </div>
             <div class="truncate flex-1 min-w-0">
-              <span class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate block">${f.name}</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate block">${safeName}</span>
               <span class="text-[10px] text-slate-400 group-hover:text-sky-500 flex items-center gap-1 font-medium">
                 <span>${t.openFolder}</span> <i data-lucide="chevron-right" class="w-2.5 h-2.5"></i>
               </span>
@@ -831,18 +599,18 @@
           container.appendChild(card);
         });
       } else {
-        // Mode List untuk Folder
         container.className = "flex flex-col gap-2";
-        folders.forEach(f => {
+        folders.forEach((f, idx) => {
+          const safeName = escapeHtml(f.name);
           const card = document.createElement("button");
           card.className = "folder-card flex items-center gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 text-left transition shadow-sm hover:shadow-md group w-full";
-          card.onclick = () => openFolder(f.id, f.name);
+          card.onclick = () => openFolder(idx);
           card.innerHTML = `
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-sky-100 text-sky-600 group-hover:bg-sky-500 group-hover:text-white transition flex items-center justify-center flex-shrink-0 shadow-inner">
               <i data-lucide="folder" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </div>
             <div class="truncate flex-1 min-w-0">
-              <span class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate block">${f.name}</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate block">${safeName}</span>
               <span class="text-[10px] text-slate-400 font-medium">${t.openFolder}</span>
             </div>
             <div class="p-1 text-slate-400 group-hover:text-sky-600 flex-shrink-0">
@@ -879,15 +647,14 @@
           card.className = "folder-card group relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-slate-200 cursor-pointer shadow-sm hover:shadow-lg hover:border-rose-300 transition flex flex-col";
           card.onclick = () => openPdfModal(index);
           const safeName = escapeHtml(pdf.name);
+          const sizeText = formatFileSize(pdf.size);
 
           card.innerHTML = `
-            <div class="relative flex-1 bg-rose-50/60 overflow-hidden flex items-center justify-center">
-              <img src="${pdf.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
-                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <div class="hidden flex-col items-center justify-center text-rose-500 p-4">
+            <div class="relative flex-1 bg-rose-50/70 overflow-hidden flex flex-col items-center justify-center gap-1.5">
+              <div class="text-rose-500 group-hover:scale-110 transition duration-300">
                 <i data-lucide="file-text" class="w-10 h-10 sm:w-12 sm:h-12"></i>
               </div>
+              ${sizeText ? `<span class="text-[10px] text-rose-400 font-mono">${sizeText}</span>` : ""}
               <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold shadow">PDF</span>
             </div>
             <div class="p-2 sm:p-2.5 bg-white border-t border-slate-100">
@@ -903,13 +670,11 @@
           card.className = "folder-card flex items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white hover:bg-rose-50/50 border border-slate-200 hover:border-rose-300 transition shadow-sm hover:shadow-md cursor-pointer group";
           card.onclick = () => openPdfModal(index);
           const safeName = escapeHtml(pdf.name);
+          const sizeText = formatFileSize(pdf.size);
 
           card.innerHTML = `
             <div class="relative w-[52px] h-[52px] sm:w-[64px] sm:h-[64px] rounded-lg sm:rounded-xl overflow-hidden bg-rose-50 flex-shrink-0 border border-rose-100 flex items-center justify-center">
-              <img src="${pdf.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
-                   class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <div class="hidden text-rose-500 flex items-center justify-center">
+              <div class="text-rose-500 group-hover:scale-110 transition duration-300 flex items-center justify-center">
                 <i data-lucide="file-text" class="w-6 h-6"></i>
               </div>
             </div>
@@ -917,7 +682,7 @@
               <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-rose-600 truncate leading-snug">${safeName}</h4>
               <div class="flex items-center gap-1.5 mt-0.5">
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">${t.pdfItem}</span>
-                <span class="text-[10px] text-slate-400 font-mono">#${index + 1}</span>
+                ${sizeText ? `<span class="text-[10px] text-slate-400 font-mono">${sizeText}</span>` : `<span class="text-[10px] text-slate-400 font-mono">#${index + 1}</span>`}
               </div>
             </div>
             <div class="flex items-center gap-1 flex-shrink-0">
@@ -971,9 +736,9 @@
           const safeName = escapeHtml(photo.name);
 
           card.innerHTML = `
-            <img src="${photo.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+            <img src="${photo.url}" alt="${safeName}" loading="lazy" decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/f8fafc/94a3b8?text=Foto';">
+                 onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';">
             <div class="image-overlay absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-2 sm:p-3">
               <p class="text-[11px] sm:text-xs font-semibold text-white truncate drop-shadow">${safeName}</p>
             </div>
@@ -981,7 +746,6 @@
           container.appendChild(card);
         });
       } else {
-        // Mode List untuk Foto (Sangat pas dan nyaman dibaca di layar HP)
         container.className = "flex flex-col gap-2";
         photos.forEach((photo, index) => {
           const card = document.createElement("div");
@@ -991,9 +755,9 @@
 
           card.innerHTML = `
             <div class="w-[52px] h-[52px] sm:w-[64px] sm:h-[64px] rounded-lg sm:rounded-xl overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-100">
-              <img src="${photo.thumbUrl}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer"
+              <img src="${photo.url}" alt="${safeName}" loading="lazy" decoding="async"
                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                   onerror="this.onerror=null; this.src='https://placehold.co/200x200/f8fafc/94a3b8?text=Foto';">
+                   onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';">
             </div>
             <div class="flex-1 min-w-0 pr-1">
               <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 truncate leading-snug">${safeName}</h4>
@@ -1019,33 +783,22 @@
     }
 
     // Navigasi Folder & Breadcrumbs
-    function openFolder(folderId, folderName) {
-      currentFolder = { id: folderId, name: folderName };
-      folderHistory.push(currentFolder);
-      fetchFolderContents(folderId);
+    function openFolder(folderIndex) {
+      const target = currentSubfolders[folderIndex];
+      if (!target) return;
+      folderHistory.push(target);
+      renderCurrentFolder();
     }
 
     function navigateToHistoryIndex(index) {
       folderHistory = folderHistory.slice(0, index + 1);
-      currentFolder = folderHistory[folderHistory.length - 1];
-      fetchFolderContents(currentFolder.id);
+      renderCurrentFolder();
     }
 
     function navigateToRoot() {
-      if (config.folderId) {
-        const t = translations[currentLang];
-        currentFolder = { id: config.folderId, name: t.allAlbums };
-        folderHistory = [currentFolder];
-        fetchFolderContents(currentFolder.id);
-      }
-    }
-
-    function refreshCurrentFolder() {
-      const icon = document.getElementById("refreshIcon");
-      icon.classList.add("animate-spin");
-      fetchFolderContents(currentFolder.id).finally(() => {
-        setTimeout(() => icon.classList.remove("animate-spin"), 500);
-      });
+      if (!rootCatalog) return;
+      folderHistory = [rootCatalog];
+      renderCurrentFolder();
     }
 
     function updateBreadcrumbs() {
@@ -1054,13 +807,14 @@
 
       folderHistory.forEach((item, index) => {
         const isLast = index === folderHistory.length - 1;
+        const label = index === 0 ? translations[currentLang].allAlbums : escapeHtml(item.name);
         const btn = document.createElement("button");
         btn.className = `flex items-center gap-1.5 font-medium transition py-1 px-2.5 rounded-xl ${isLast ? "text-sky-700 bg-sky-100/80 pointer-events-none font-bold" : "text-slate-600 hover:text-sky-600 hover:bg-slate-100"
           }`;
         btn.onclick = () => navigateToHistoryIndex(index);
         btn.innerHTML = `
           ${index === 0 ? '<i data-lucide="home" class="w-3.5 h-3.5"></i>' : '<i data-lucide="folder" class="w-3.5 h-3.5 text-sky-500"></i>'}
-          <span class="truncate max-w-[120px] sm:max-w-[200px]">${index === 0 ? translations[currentLang].allAlbums : item.name}</span>
+          <span class="truncate max-w-[120px] sm:max-w-[200px]">${label}</span>
         `;
         nav.appendChild(btn);
 
@@ -1107,9 +861,10 @@
 
       document.getElementById("lbCounter").innerText = `${currentPhotoIndex + 1} / ${filteredPhotos.length}`;
       document.getElementById("lbFileName").innerText = photo.name;
-      document.getElementById("lbImage").src = photo.fullUrl;
-      document.getElementById("lbDownloadBtn").href = photo.downloadUrl;
-      document.getElementById("lbOpenInDrive").href = photo.driveUrl;
+      document.getElementById("lbImage").src = photo.url;
+      document.getElementById("lbDownloadBtn").href = photo.url;
+      document.getElementById("lbDownloadBtn").setAttribute("download", photo.name);
+      document.getElementById("lbOpenFile").href = photo.url;
     }
 
     function nextPhoto() {
@@ -1136,6 +891,7 @@
       document.getElementById("pdfModal").classList.add("hidden");
       document.getElementById("pdfViewerFrame").src = "";
       document.body.style.overflow = "auto";
+      if (pdfLoadingTimer) clearTimeout(pdfLoadingTimer);
     }
 
     function updatePdfModalContent() {
@@ -1145,9 +901,15 @@
       document.getElementById("pdfModalCounter").innerText = `${currentPdfIndex + 1} / ${filteredPdfs.length}`;
       document.getElementById("pdfModalFileName").innerText = pdf.name;
       document.getElementById("pdfFrameLoading").classList.remove("hidden");
-      document.getElementById("pdfViewerFrame").src = pdf.previewUrl;
-      document.getElementById("pdfDownloadBtn").href = pdf.downloadUrl;
-      document.getElementById("pdfOpenInDrive").href = pdf.driveUrl;
+      document.getElementById("pdfViewerFrame").src = pdf.url;
+      document.getElementById("pdfDownloadBtn").href = pdf.url;
+      document.getElementById("pdfDownloadBtn").setAttribute("download", pdf.name);
+      document.getElementById("pdfOpenFile").href = pdf.url;
+
+      if (pdfLoadingTimer) clearTimeout(pdfLoadingTimer);
+      pdfLoadingTimer = setTimeout(() => {
+        document.getElementById("pdfFrameLoading").classList.add("hidden");
+      }, 2500);
 
       const hasMultiple = filteredPdfs.length > 1;
       document.getElementById("pdfPrevBtn").classList.toggle("hidden", !hasMultiple);
@@ -1199,8 +961,8 @@
         touchEndX = e.changedTouches[0].screenX;
         const diff = touchEndX - touchStartX;
         if (Math.abs(diff) > 45) {
-          if (diff < 0) nextPhoto(); // geser kiri -> foto berikutnya
-          else prevPhoto(); // geser kanan -> foto sebelumnya
+          if (diff < 0) nextPhoto();
+          else prevPhoto();
         }
       }, { passive: true });
     }
@@ -1216,30 +978,6 @@
       } else {
         skeleton.classList.add("hidden");
       }
-    }
-
-    // Settings Modal
-    function openSettingsModal() {
-      document.getElementById("inputSiteTitle").value = config.siteTitle || "";
-      document.getElementById("inputFolderId").value = config.folderId || "";
-      document.getElementById("inputApiKey").value = config.apiKey || "";
-      document.getElementById("settingsModal").classList.remove("hidden");
-    }
-
-    function closeSettingsModal() {
-      document.getElementById("settingsModal").classList.add("hidden");
-    }
-
-    function saveSettings(event) {
-      event.preventDefault();
-      config.siteTitle = document.getElementById("inputSiteTitle").value.trim() || "IPT KATALOG";
-      config.folderId = cleanFolderId(document.getElementById("inputFolderId").value);
-      config.apiKey = document.getElementById("inputApiKey").value.trim();
-
-      localStorage.setItem("gdrive_gallery_cfg", JSON.stringify(config));
-      closeSettingsModal();
-      loadConfig();
-      initGallery();
     }
   </script>
 </body>
