@@ -10,7 +10,7 @@ const ROOT_DIR = __dirname;
 const MEDIA_DIR = path.join(ROOT_DIR, "media");
 const OUTPUT_FILE = path.join(ROOT_DIR, "catalog.json");
 
-const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".avif"]);
+const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".avif", ".svg"]);
 const PDF_EXTS = new Set([".pdf"]);
 
 const naturalSort = (a, b) =>

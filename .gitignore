@@ -1,0 +1,5 @@
+# Abaikan file arsip/desain mentah agar tidak melewati batas 25 MB Cloudflare Pages
+media/**/*.zip
+media/**/*.psd
+.DS_Store
+Thumbs.db
