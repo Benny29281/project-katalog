@@ -1,0 +1,43 @@
+name: Sync Google Drive to Catalog
+
+on:
+  schedule:
+    # Jalan otomatis setiap 6 jam sekali
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-drive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync files from Google Drive
+        env:
+          GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
+          GDRIVE_FOLDER_ID: "1ByH0RUdSP5jXRON37vvwGLBM44xvdLBt"
+        run: node sync-gdrive.js
+
+      - name: Generate catalog.json
+        run: node generate-catalog.js
+
+      - name: Commit & push changes if any
+        run: |
+          if [ -n "$(git status --porcelain media catalog.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add media catalog.json
+            git commit -m "chore: sync media from Google Drive [skip ci]"
+            git push
+          else
+            echo "Tidak ada file baru dari Google Drive."
+          fi

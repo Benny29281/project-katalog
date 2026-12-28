@@ -56,6 +56,15 @@ Upload semua file di folder ini (termasuk folder `media/` dan `.github/`) ke rep
 
 ---
 
+### Cara C: Sync Otomatis dari Google Drive (Tanpa Download/Upload Manual)
+1. Pastikan folder Google Drive (`1ByH0RUdSP5jXRON37vvwGLBM44xvdLBt`) disetel ke **"Siapa saja yang memiliki link" (Viewer)**.
+2. Di GitHub repo Anda: buka **Settings → Secrets and variables → Actions → New repository secret**:
+   - **Name:** `GDRIVE_API_KEY`
+   - **Secret:** masukkan Google Drive API Key Anda (`AIzaSy...`)
+3. Robot GitHub Actions (`Sync Google Drive to Catalog`) akan otomatis berjalan **setiap 6 jam**, atau bisa Anda jalankan kapan saja dari tab **Actions → Sync Google Drive to Catalog → Run workflow**.
+
+---
+
 ## ⚠️ Batas & Tips
 
 - **Ukuran file:** Maks. **25 MB per file** di Cloudflare Pages. Kompres foto ke ±150–300 KB agar cepat terbuka di HP & jaringan Cina.
